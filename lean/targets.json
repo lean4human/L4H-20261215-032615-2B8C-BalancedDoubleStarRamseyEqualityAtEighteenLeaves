@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3cc2f5bef901ba9bad731299ac19d5f1ce386c508318e78aefa3a3661501d7a0",
-      "source": {
-        "revision": "d37cc85a0f0aeeacc8d7dd8eefe61268c138addb",
-        "path": "README.md",
-        "sha256": "2d00f024ac6c4a44482ee8dd03e8698c804f68f58f63e09b9f5fc6a6891a4857",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, the case of eighteen leaves at each centre.",
-        "prior_credit": "Khamseh and Safareh posed the equality question for this leaf count in their preprint. Trureturing's blow-up construction supplies a counterexample at the tree order by specialising its spanning obstruction to eighteen leaves per centre.\nKhamseh 与 Safareh 在预印本中提出了这个叶数的取等问题。Trureturing 的膨胀构造在每侧十八叶时给出与双星同阶的反例染色。"
-      },
       "reading": {
         "en": {
           "statement": "Decide whether $R^3_2(D(18,18))=38$. Equivalently, does every edge-colouring of $K_{38}$ with three available colours contain a copy of $D(18,18)$ whose edges all omit some one colour? Prove the assertion or give a colouring in which no such copy occurs.",
@@ -36,7 +23,44 @@
           "title": "每侧十八叶的平衡双星的拉姆齐数取等问题",
           "value": "这个分支判定每侧十八叶时，与双星同阶的完全图是否在任意三边染色下都能保证存在避色副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "K₃₇ 及更小宿主没有足够顶点。K₃₈ 中任一单射副本都恰好覆盖全部宿主顶点。K₃₉ 可以漏掉一个顶点，上游一般的 HasCopy 使用单射。若中央边染成拟避颜色，这组中心立即失效。单色染色和只使用两色的染色均允许。",
+        "correspondence": {
+          "conclusion": "正向命题是每种 K₃₈ 的三边染色都存在一个共同避开某种颜色的 D(18,18) 普通副本。它与 R^3_2(D(18,18))=38 等价。Trureturing 的生成阶反例否证该命题，三十九阶的普通副本反例进一步给出 R^3_2(D(18,18))≥40。",
+          "correspondence": "新冻结 README 第 5 行及第 28 行逐字对应登记的英文、中文题面，两行都有 R^3_2(D(18,18))=38、K_{38} 的全称避色表述及证明或给反例的要求。第 13 行逐字对应英文假设，中文登记假设有相同的双星、完全图、普通副本、共用拟避色及树阶下界。Target 第 4–10 行定义树边，第 11–13 行先量化染色，再取一种颜色和一个顶点双射，并约束每条树边。",
+          "definitions": "按第 1 页引言与 Definition 1.1，图有限且简单。每条无向边取一个可用颜色，允许颜色不用。避色副本是普通子图，其全部树边共同缺少一种颜色。D(18,18) 由中心边及两组各十八条悬挂边组成，树阶为 38。R^3_2 是每种三边染色都含有该避色副本的最小宿主阶。https://arxiv.org/pdf/2612.18292v1#page=1",
+          "hypotheses": "固定每侧 18 叶、3 种可用颜色和 38 阶完全图。颜色可随染色及所选副本而定。只需保持树边，宿主中副本顶点之间允许额外边。题面没有要求用完三种颜色、恰用两种颜色或预先指定省去的颜色。",
+          "reviewer": "site-review-f3Pbr8ZrWFm8LWgY62HmZ9WRkwzThQLr0Se9rhmix6o",
+          "scope": "本题取 Problem 9.1 第二句所列的 a=18。第一句另问使严格不等式成立的最小 a。第二句的逐值范围是 a∈{2,…,9}∪({11,…,27}∖{15})。第 2 页 Theorem 1.3 证明 a∈{10,15} 或 a≥28 时严格超过树阶。Trureturing 的生成阶定理覆盖所有 a≥6，第二句中的 a=2,3,4,5 需要独立论证。第 8 页 Problem 9.2 的极限存在与表征有单独的固定档案，其线性超额和其他参数也有各自的范围。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 的 On (t−1)-chromatic Ramsey number of double stars，arXiv:2612.18292v1，PDF 第 7 页与印刷第 7 页，第 9 节 Problem 9.1 第二句。还原数学排版后原句为“Decide whether \\(R^3_2(D(a,a))=2a+2\\) in the remaining balanced cases \\(2\\le a\\le 9\\) and \\(a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}\\).”此处审查后一个集合中 \\(a=18\\) 的实例，故右侧是 38。https://arxiv.org/pdf/2612.18292v1#page=7"
+        },
+        "dependencies": "冻结 Target 只导入 Mathlib，使用 Bool、Fin、不交和、Equiv、SimpleGraph.TopEdgeLabeling、labelGraph 和简单图补。数学等价性使用论文定义、树阶下界和等基数有限集上的单射即双射。否证依赖固定 Trureturing 颜色表及膨胀定理，也可用该表独立验证共同邻居障碍。",
+        "domains": "纸面宿主是有限简单完全图。Lean 的宿主顶点为 Fin 38，颜色为 Fin 3，树顶点为 Bool 与两份 Fin 18 的不交和。纸面颜色 {1,2,3} 与 Lean 的 {0,1,2} 只需固定重标号。两套顶点标签也可任意双射重标号。",
+        "evidence": {
+          "audit_sha256": "5944c36417a02380f9a3e48aa2ca4fcc1cf6b54ae694d966685912a4a7a05bd8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c0d353b3a1badea86c3455934679429ac9e3cf1ee9668603fb1a7c133c87c5d0"
+        },
+        "nonvacuity": "恒定为颜色 0 的染色属于全称域，取颜色 1 和任意树顶点双射即可得到避色副本。全称量词也覆盖确有反例的三边染色，故构造性反例可以决定分支。",
+        "preparer": "site-publication-d37cc85a0f0aeeacc8d7dd8eefe61268c138addb",
+        "reviewer": "site-review-f3Pbr8ZrWFm8LWgY62HmZ9WRkwzThQLr0Se9rhmix6o",
+        "source_sha256": "2d00f024ac6c4a44482ee8dd03e8698c804f68f58f63e09b9f5fc6a6891a4857",
+        "target_digest": "3cc2f5bef901ba9bad731299ac19d5f1ce386c508318e78aefa3a3661501d7a0"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, the case of eighteen leaves at each centre.",
+        "path": "README.md",
+        "prior_credit": "Khamseh and Safareh posed the equality question for this leaf count in their preprint. Trureturing's blow-up construction supplies a counterexample at the tree order by specialising its spanning obstruction to eighteen leaves per centre.\nKhamseh 与 Safareh 在预印本中提出了这个叶数的取等问题。Trureturing 的膨胀构造在每侧十八叶时给出与双星同阶的反例染色。",
+        "revision": "d37cc85a0f0aeeacc8d7dd8eefe61268c138addb",
+        "sha256": "2d00f024ac6c4a44482ee8dd03e8698c804f68f58f63e09b9f5fc6a6891a4857"
+      },
+      "state": "ready",
+      "target_digest": "3cc2f5bef901ba9bad731299ac19d5f1ce386c508318e78aefa3a3661501d7a0"
     }
   }
 }

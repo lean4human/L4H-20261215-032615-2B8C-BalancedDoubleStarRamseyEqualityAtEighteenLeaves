@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032615-2B8C-BalancedDoubleStarRamseyEqualityAtEighteenLeaves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3cc2f5bef901ba9bad731299ac19d5f1ce386c508318e78aefa3a3661501d7a0",
+      "source": {
+        "revision": "a8d94de720f5baf0e960878132139069f5f40392",
+        "path": "README.md",
+        "sha256": "c18e40415b9524ed31c5377b4db1ee5c8a73b4ab4bbdd24a72b274b62ab9b875",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, the case of eighteen leaves at each centre.",
+        "prior_credit": "Khamseh and Safareh posed the equality question for this leaf count in their preprint. Trureturing's blow-up construction supplies a counterexample at the tree order by specialising its spanning obstruction to eighteen leaves per centre.\nKhamseh 与 Safareh 在预印本中提出了这个叶数的取等问题。Trureturing 的膨胀构造在每侧十八叶时给出与双星同阶的反例染色。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Decide whether $R^3_2(D(18,18))=38$. Equivalently, does every edge-colouring of $K_{38}$ with three available colours contain a copy of $D(18,18)$ whose edges all omit some one colour? Prove the assertion or give a colouring in which no such copy occurs.",
+          "title": "Ramsey equality for a balanced double star with eighteen leaves per centre",
+          "value": "This decides whether a complete graph of the same order as the double star already forces a copy omitting a colour when each centre has eighteen leaves."
+        },
+        "zh": {
+          "statement": "判断 $R^3_2(D(18,18))=38$ 是否成立。等价地，$K_{38}$ 的每种三边染色是否都含有一个 $D(18,18)$ 副本，使副本的所有边共同避开某一种颜色？请证明该断言，或给出一个不存在这类副本的染色。",
+          "title": "每侧十八叶的平衡双星的拉姆齐数取等问题",
+          "value": "这个分支判定每侧十八叶时，与双星同阶的完全图是否在任意三边染色下都能保证存在避色副本。"
+        }
+      }
+    }
+  }
 }
